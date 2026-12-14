@@ -1,196 +1,805 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elias - Work</title>
-    <link rel="stylesheet" href="work-style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="Img/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elias Mekuria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Schibsted+Grotesk:wght@900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="Img/favicon.png">
+<style>
+  :root {
+    --bg: #D8D8D1;
+    --ink: #1D1D1B;
+    --muted: #6E6E67;
+    --blue: #3B6CFF;
+    --line: rgba(29, 29, 27, .14);
+    --line-strong: rgba(29, 29, 27, .3);
+    --chip-hover: rgba(255, 255, 255, .45);
+    --panel: rgba(255, 255, 255, .55);
+    --field: #fff;
+    --code-stripe: #8C8B84;
+  }
+  :root[data-theme="dark"] {
+    --bg: #18191B;
+    --ink: #ECEBE4;
+    --muted: #8A8982;
+    --line: rgba(236, 235, 228, .14);
+    --line-strong: rgba(236, 235, 228, .32);
+    --chip-hover: rgba(255, 255, 255, .07);
+    --panel: rgba(28, 28, 26, .72);
+    --field: #1C1C1A;
+    --code-stripe: #6F6E68;
+  }
+  :root {
+    /* One glass recipe for nav card, buttons and work cards */
+    --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018) 45%, rgba(255, 255, 255, .03));
+    --glass-blur: blur(4px);
+    --glass-edge: rgba(255, 255, 255, .075);
+    --glass-edge-hover: rgba(255, 255, 255, .16);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .05);
+    --glass-shadow: 0 0 0 transparent;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 48px; }
+  a { color: inherit; }
+
+  /* ---------- Floating nav card ---------- */
+  .bar {
+    position: fixed; z-index: 10;
+    left: 50%; bottom: 20px;
+    display: flex; align-items: center; gap: 6px;
+    max-width: calc(100% - 24px);
+    padding: 6px;
+    font: 500 13px/1 Inter, sans-serif;
+    background: var(--glass-fill), rgba(30, 32, 35, .7);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 22px;
+    box-shadow: var(--glass-shine), 0 16px 40px rgba(0, 0, 0, .35);
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(.96);
+    transition: opacity .5s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1);
+    pointer-events: none;
+  }
+  .bar.show { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+  .bar-links { display: flex; align-items: center; gap: 2px; }
+  .bar-links a {
+    text-decoration: none; color: var(--muted);
+    padding: 10px 14px; border-radius: 10px;
+    transition: color .2s, background .2s;
+  }
+  .bar-links a:hover, .bar-links a:focus-visible { color: var(--ink); background: rgba(255, 255, 255, .07); outline: none; }
+  .bar-links .cta { color: var(--bg); background: var(--ink); margin-left: 2px; }
+  .bar-links .cta:hover, .bar-links .cta:focus-visible { color: var(--bg); background: #fff; }
+
+  /* Discipline filter expands inside the card once the hero buttons scroll away */
+  .dock {
+    display: flex; gap: 4px;
+    max-width: 0; overflow: hidden; opacity: 0;
+    transition: max-width .55s cubic-bezier(.16, 1, .3, 1), opacity .3s;
+  }
+  .bar.docked .dock { max-width: 640px; opacity: 1; }
+  .dock::after { content: ''; flex: none; width: 1px; margin: 4px 4px 4px 6px; background: var(--line); }
+  .dock .mode { flex: none; padding: 8px 12px 8px 9px; font-size: 12px; border-radius: 10px; border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .dock .mode[data-filter="all"] { padding-left: 12px; }
+  .dock .mode[aria-pressed="true"], .dock .mode:hover { background: rgba(255, 255, 255, .07); border-color: var(--glass-edge); box-shadow: var(--glass-shine); }
+
+  /* ---------- Work ---------- */
+  .work { position: relative; width: min(1140px, 100% - 32px); min-height: 100svh; margin: 0 auto; padding: 48px 0 160px; isolation: isolate; }
+  .work-bg {
+    position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
+    pointer-events: none; overflow: hidden;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .065) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .065) 1px, transparent 1px);
+    --cell: calc(min(1140px, 100vw - 32px) / 6);
+    background-size: var(--cell) var(--cell);
+    background-position: calc(50% - .5px) 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
+            mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
+  }
+  .work-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0 calc(50% - 50vw);
+    padding: 0 clamp(16px, 3vw, 40px) 28px;
+    font-size: 13px; color: var(--muted);
+  }
+  .work-head h2 { font: 400 13px/1 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+  .rows { display: flex; flex-direction: column; gap: 20px; }
+  .rows[hidden], .cases[hidden] { display: none; }
+
+  /* Layout switch (temporary, for comparing) */
+  .layout-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--glass-edge); border-radius: 8px; margin-right: 14px; }
+  .layout-switch button { font: 500 12px/1 Inter, sans-serif; color: var(--muted); background: none; border: 0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+  .layout-switch button[aria-pressed="true"] { color: var(--ink); background: rgba(255, 255, 255, .08); }
+  .work-head-right { display: inline-flex; align-items: center; }
+
+  /* ---------- Case sections ---------- */
+  .cases { display: flex; flex-direction: column; }
+  /* Case sections break out of the 1140px container and use the full page width */
+  .case { margin: 0 calc(50% - 50vw); padding: 36px var(--edge) 56px; border-top: 1px solid var(--line); }
+  .cases { --edge: clamp(16px, 3vw, 40px); }
+  .case[hidden] { display: none; }
+  .case-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 13px; padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .05); }
+  .see { font-size: 13px; font-weight: 500; text-decoration: none; color: var(--bg); background: var(--ink); padding: 9px 14px; border-radius: 999px; display: inline-flex; gap: 6px; transition: background .2s, gap .3s; }
+  .see:hover, .see:focus-visible { background: #fff; gap: 9px; outline: none; }
+  .case-copy { display: grid; grid-template-columns: minmax(0, 4.5fr) minmax(0, 2.5fr) minmax(0, 2.4fr) minmax(0, 2.4fr); gap: 32px; margin-top: 36px; align-items: start; }
+  .case-copy p:nth-of-type(1) { grid-column: 3; }
+  .case-copy p:nth-of-type(2) { grid-column: 4; }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .case-copy { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+    .case-copy h3 { grid-column: 1 / -1; }
+    .case-copy p:nth-of-type(1) { grid-column: 1; }
+    .case-copy p:nth-of-type(2) { grid-column: 2; }
+  }
+  .case-copy h3 { font: 300 clamp(24px, 2.4vw, 36px)/1.15 Inter, sans-serif; letter-spacing: -.015em; max-width: 24ch; }
+  .case-copy h3 strong { font-weight: 600; }
+  .case-copy p { font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+
+  /* Image strip: bleeds to the viewport edges and drifts slowly; pauses on hover */
+  .strip {
+    margin: 40px calc(-1 * var(--edge)) 0;
+    overflow: hidden;
+  }
+  .track { display: flex; gap: 12px; width: max-content; animation: drift-x var(--dur, 60s) linear infinite; }
+  .strip:hover .track, .strip:focus-within .track { animation-play-state: paused; }
+  .track a { flex: none; display: block; }
+  /* Every tile is the same size: export images at 1200 × 1300 px (12:13) */
+  .track img { width: clamp(204px, 22.1vw, 340px); aspect-ratio: 12 / 13; height: auto; object-fit: cover; display: block; border-radius: 6px; background: rgba(255, 255, 255, .04); transition: opacity .3s; }
+  .strip:hover .track img { opacity: .7; }
+  .strip:hover .track a:hover img { opacity: 1; }
+  @keyframes drift-x { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .strip { overflow-x: auto; }
+  }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px;
+    align-items: stretch;               /* both cards match the taller of: the text or the image */
+    text-decoration: none;
+    animation: cardIn .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .row[hidden] { display: none; }
+  .row.flip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .row.flip .info { order: 2; }
+  @keyframes cardIn { from { transform: translateY(10px); } }
+
+  /* Glass cards */
+  .glass {
+    border-radius: 12px;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shine), var(--glass-shadow);
+    transition: border-color .3s, background .3s;
+  }
+  .row:hover .glass, .row:focus-visible .glass { border-color: var(--glass-edge-hover); }
+  .row:focus-visible { outline: none; }
+
+  .info { display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 36px); min-width: 0; }
+  .info-top { display: flex; align-items: center; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chips { display: flex; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .chip .sw { width: 10px; height: 10px; border-radius: 3px; }
+  .info h3 { font: 500 clamp(20px, 1.9vw, 26px)/1.2 Inter, sans-serif; letter-spacing: -.01em; margin-top: 28px; }
+  .info p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 12px; }
+  .info-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 13px; }
+  .info-foot .role { color: var(--muted); }
+  .info-foot .go { display: inline-flex; gap: 6px; transition: gap .3s; }
+  .row:hover .info-foot .go { gap: 10px; }
+
+  .shot { padding: clamp(14px, 1.8vw, 22px); min-width: 0; display: flex; flex-direction: column; }
+  .shot-in { flex: 1; display: flex; border-radius: 6px; overflow: hidden; background: rgba(0, 0, 0, .25); }
+  .shot img { width: 100%; height: auto; flex: 1; min-height: 200px; max-height: 640px; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+  .row:hover .shot img { transform: scale(1.025); }
+  @media (max-width: 1000px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } .row.flip { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+
+  @media (max-width: 760px) {
+    .bar { flex-direction: column; align-items: stretch; width: calc(100% - 24px); bottom: 12px; }
+    .bar-links { justify-content: space-between; }
+    .bar-links a { flex: 1; text-align: center; }
+    .dock { max-height: 0; max-width: none; overflow-x: auto; scrollbar-width: none; transition: max-height .4s, opacity .3s; }
+    .dock::after { display: none; }
+    .bar.docked .dock { max-height: 48px; max-width: none; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+    .row { grid-template-columns: 1fr; height: auto; gap: 10px; }
+    .shot { order: -1; }
+    .info h3 { margin-top: 20px; }
+    .rows { gap: 36px; }
+    .case-copy { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+    .case-copy p:nth-of-type(n) { grid-column: 1; }
+    .case-copy h3 { margin-bottom: 6px; }
+    .track img { width: 58vw; }
+    .row.flip { grid-template-columns: 1fr; }
+    .row.flip .info { order: 0; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .hero {
+    width: min(1140px, 100% - 32px);
+    min-height: 100svh;
+    margin: 0 auto;
+    justify-content: center;
+    padding: 96px 0 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* ---------- Name ---------- */
+  .name { height: clamp(200px, 44vh, 440px); width: auto; max-width: 100%; display: block; overflow: visible; }
+  .letter {
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: 50% 70%;
+    opacity: 0;
+  }
+  .letter.in { animation: rise 1s cubic-bezier(.16, 1, .3, 1) forwards; }
+  .letter.dip { animation: dip .56s cubic-bezier(.4, 0, .2, 1); opacity: 1; }
+  .letter.static { opacity: 1; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes dip  { 0% { opacity: 1; } 32% { opacity: 0; transform: none; } 33% { transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+  .mat { display: none; }
+  .letter[data-m="ink"]    .mat-ink,
+  .letter[data-m="pixel"]  .mat-pixel,
+  .letter[data-m="motion"] .mat-motion,
+  .letter[data-m="code"]   .mat-code,
+  .letter[data-m="vector"] .mat-vector { display: inline; }
+
+  .cursor { pointer-events: none; }
+
+  /* ---------- Blurb ---------- */
+  .blurb {
+    font-size: clamp(17px, 2.1vw, 22px);
+    line-height: 1.45;
+    max-width: 34ch;
+    text-align: center;
+  }
+  .blurb .w { display: inline-block; opacity: 0; transform: translateY(.5em); }
+  .blurb.go .w { animation: word .6s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes word { to { opacity: 1; transform: none; } }
+
+  /* ---------- Modes ---------- */
+  .modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; opacity: 0; transition: opacity .6s .2s; }
+  .modes.go { opacity: 1; }
+  .mode {
+    font: 500 13px/1 Inter, sans-serif;
+    color: var(--ink);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shine);
+    border-radius: 999px;
+    padding: 9px 14px 9px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .mode:hover, .mode:focus-visible, .mode[aria-pressed="true"] { background: var(--glass-fill), rgba(255, 255, 255, .05); border-color: var(--glass-edge-hover); outline: none; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .sw-vector { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .sw-motion { background: var(--ink); margin-left: 8px; box-shadow: -4px 0 0 color-mix(in srgb, var(--ink) 32%, transparent), -8px 0 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+  .sw-code   { background: var(--ink) repeating-linear-gradient(180deg, transparent 0 2px, var(--code-stripe) 2px 3px, transparent 3px 5px); }
+  .sw-pixel  { background: conic-gradient(#26324F 0 25%, #3B6CFF 0 50%, #BCC9F2 0 75%, #26324F 0); }
+  .hint { font-size: 12px; color: var(--muted); text-align: center; margin-top: -16px; opacity: 0; transition: opacity .6s .4s; }
+  .hint.go { opacity: 1; }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .letter, .letter.in, .letter.dip { animation: none; opacity: 1; }
+    .blurb .w { opacity: 1; transform: none; animation: none !important; }
+  }
+</style>
 </head>
 <body>
-    <!-- Column 1: Left Sidebar - Fixed (Page Info) -->
-    <aside class="sidebar">
-        <div class="sidebar-content">
-            <h1 class="sidebar-intro">
-                Hi, I'm Elias Mekuria —<br>
-                a product designer and builder based in New York City.
-            </h1>
-            <p class="sidebar-bio">
-                I work across the full stack of design: research, UI, and front-end development, with a growing focus on AI-assisted workflows that shrink the gap between idea and shipped product.
-             </p>
-            <nav class="sidebar-links">
-                <a href="https://www.linkedin.com/in/elias-mekuria/" class="sidebar-link">LinkedIn</a>
-                <a href="mailto:elijahmekuria@gmail.com" class="sidebar-link">Email</a>
-            </nav>
+  <nav class="bar" id="bar" aria-label="Site">
+    <div class="dock" id="dock" role="group" aria-label="Filter work by discipline">
+      <button class="mode" data-filter="all" aria-pressed="true">All</button>
+      <button class="mode" data-filter="design" aria-pressed="false"><span class="sw sw-vector"></span>Design</button>
+      <button class="mode" data-filter="motion" aria-pressed="false"><span class="sw sw-motion"></span>Motion</button>
+      <button class="mode" data-filter="code" aria-pressed="false"><span class="sw sw-code"></span>Code</button>
+      <button class="mode" data-filter="illustration" aria-pressed="false"><span class="sw sw-pixel"></span>Illustration</button>
+    </div>
+    <div class="bar-links">
+      <a href="#work">Work</a>
+      <a href="https://www.linkedin.com/in/elias-mekuria/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cta" href="mailto:elijahmekuria@gmail.com">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+  <section class="hero" id="top">
+    <h1 class="sr-only">Elias Mekuria</h1>
+    <svg class="name" id="name" role="img" aria-label="elias" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <p class="blurb" id="blurb">Product designer and builder in New York City. I take ideas from research to motion to shipped front-end.</p>
+
+    <div class="modes" id="modes" role="group" aria-label="Preview a discipline">
+      <button class="mode" data-mat="vector" data-filter="design" aria-pressed="false"><span class="sw sw-vector"></span>Design</button>
+      <button class="mode" data-mat="motion" data-filter="motion" aria-pressed="false"><span class="sw sw-motion"></span>Motion</button>
+      <button class="mode" data-mat="code"   data-filter="code" aria-pressed="false"><span class="sw sw-code"></span>Code</button>
+      <button class="mode" data-mat="pixel"  data-filter="illustration" aria-pressed="false"><span class="sw sw-pixel"></span>Illustration</button>
+    </div>
+    <p class="hint" id="hint">Hover to preview. Click to see the work.</p>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="workTitle">
+    <div class="work-bg" aria-hidden="true"></div>
+    <div class="work-head">
+      <h2 id="workTitle">Selected work</h2>
+      <span class="work-head-right">
+        <span class="layout-switch" role="group" aria-label="Layout">
+          <button type="button" data-layout="cases" aria-pressed="true">Cases</button>
+          <button type="button" data-layout="cards" aria-pressed="false">Cards</button>
+        </span>
+        <span id="workCount"></span>
+      </span>
+    </div>
+    <div class="cases" id="cases"></div>
+    <div class="rows" id="grid" hidden></div>
+  </section>
+  </main>
+
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const FS = 300;                    // font size in viewBox units
+  const MATS = ['vector', 'motion', 'code', 'pixel', 'ink'];
+  const BLUE = '#3B6CFF';
+  const THEMES = {
+    light: { ink: '#1D1D1B', vecFill: '#FFFFFF', codeBg: '#1D1D1B', codeText: '#8C8B84', codeKw: '#E9E7DD', codeStr: '#8FA8FF', codeEdge: 'none',
+             pixels: ['#1D1D1B', '#26324F', '#3B6CFF', '#7E9BFF', '#A9B9F0'], cursorFill: '#1D1D1B', cursorEdge: '#FFFFFF' },
+    dark:  { ink: '#ECEBE4', vecFill: '#18191B', codeBg: '#24262A', codeText: '#9C9B93', codeKw: '#ECEBE4', codeStr: '#8FA8FF', codeEdge: 'rgba(236,235,228,.5)',
+             pixels: ['#1E2A4D', '#3B6CFF', '#7E9BFF', '#A9B9F0', '#ECEBE4'], cursorFill: '#FFFFFF', cursorEdge: '#18191B' },
+  };
+  let T = THEMES.dark;
+  document.documentElement.dataset.theme = 'dark';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const type = { family: 'Schibsted Grotesk', weight: 900, track: -5, kase: 'lower' };
+
+  const svg = document.getElementById('name');
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  // ---------- Code pattern source ----------
+  const CODE = [
+    'function render(scene, t) {',
+    '  const ease = (x) => 1 - Math.pow(1 - x, 3);',
+    '  for (const layer of scene.layers) {',
+    '    layer.opacity = ease(t - layer.delay);',
+    '    layer.draw(ctx);',
+    '  }',
+    '  return requestAnimationFrame(next);',
+    '}',
+    'export const tokens = {',
+    "  bg: '#D8D8D1', ink: '#1D1D1B',",
+    '  radius: 12, grid: 8,',
+    '};',
+    "const grid = cols(12).gap(24).align('base');",
+    'async function ship(build) {',
+    '  await build.test();',
+    "  return deploy(build, { env: 'prod' });",
+    '}',
+    "import { spring } from './motion';",
+    'const card = spring({ stiffness: 180 });',
+    "card.on('hover', () => lift(card, 8));",
+    'for (const p of projects) grid.add(p);',
+    "export default compose(hero, work, 'about');",
+  ];
+  const LH = 12, CODE_H = CODE.length * LH, CODE_W = 380;
+  const KW = /\b(function|const|for|of|return|export|default|async|await|import|from)\b/;
+
+  // Live references rebuilt on every type change
+  let letters = [], pat, cursor, cursorShape;
+
+  // Every letter wears a different material; swaps keep exactly one "vector" letter (for the cursor).
+  let assign = [3, 0, 4, 1, 2].map(k => MATS[k]);
+  let override = null;
+
+  const nameText = () => type.kase === 'upper' ? 'ELIAS' : type.kase === 'title' ? 'Elias' : 'elias';
+  const fontCss = () => `${type.weight} ${FS}px "${type.family}"`;
+
+  function build() {
+    svg.textContent = '';
+    const glyph = (ch, x, attrs = {}, parent) => {
+      const t = el('text', { x, y: 0, 'font-family': `"${type.family}"`, 'font-weight': type.weight, 'font-size': FS, ...attrs }, parent);
+      t.textContent = ch;
+      return t;
+    };
+
+    // Measure ink bounds with canvas (same font as the SVG)
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = fontCss();
+    const track = type.track / 100 * FS;
+    let pen = 0;
+    letters = [...nameText()].map((ch) => {
+      const m = ctx.measureText(ch);
+      const L = { ch, x: pen,
+        left: pen - m.actualBoundingBoxLeft, right: pen + m.actualBoundingBoxRight,
+        top: -m.actualBoundingBoxAscent, bottom: m.actualBoundingBoxDescent };
+      L.w = L.right - L.left; L.h = L.bottom - L.top;
+      pen += m.width + track;
+      return L;
+    });
+    const minX = Math.min(...letters.map(l => l.left)), maxX = Math.max(...letters.map(l => l.right));
+    const minY = Math.min(...letters.map(l => l.top)),  maxY = Math.max(...letters.map(l => l.bottom));
+    const PAD = 40;
+    svg.setAttribute('viewBox', `${minX - PAD} ${minY - PAD} ${maxX - minX + PAD * 2} ${maxY - minY + PAD * 2}`);
+    svg.setAttribute('aria-label', nameText());
+
+    // Shared defs
+    const defs = el('defs', {}, svg);
+    pat = el('pattern', { id: 'codePat', patternUnits: 'userSpaceOnUse', width: CODE_W, height: CODE_H }, defs);
+    CODE.forEach((line, i) => {
+      const t = el('text', { x: 3, y: (i + 1) * LH - 3, 'font-family': 'ui-monospace, Menlo, monospace', 'font-size': 9.5, fill: T.codeText }, pat);
+      line.split(/(\b(?:function|const|for|of|return|export|default|async|await|import|from)\b|'[^']*')/).forEach(part => {
+        if (!part) return;
+        const s = el('tspan', {}, t);
+        s.textContent = part;
+        if (KW.test(part)) s.setAttribute('fill', T.codeKw);
+        else if (part.startsWith("'")) s.setAttribute('fill', T.codeStr);
+      });
+    });
+
+    // Letters
+    const CELL = 11;
+    letters.forEach((L, i) => {
+      const clip = el('clipPath', { id: `clip${i}` }, defs);
+      glyph(L.ch, L.x, {}, clip);
+
+      const g = el('g', { class: 'letter static', 'data-m': 'ink', 'data-i': i }, svg);
+      L.g = g;
+      const bx = L.left - 60, by = L.top - 60, bw = L.w + 120, bh = L.h + 120;
+
+      glyph(L.ch, L.x, { fill: T.ink, class: 'mat mat-ink' }, g);
+
+      const pix = el('g', { class: 'mat mat-pixel', 'clip-path': `url(#clip${i})` }, g);
+      L.cells = [];
+      for (let y = L.top - 2; y < L.bottom + 2; y += CELL)
+        for (let x = L.left - 2; x < L.right + 2; x += CELL)
+          L.cells.push({ x, y, r: el('rect', { x, y, width: CELL + .5, height: CELL + .5 }, pix) });
+
+      // Motion: onion-skin echoes + a mini keyframe timeline under the letter
+      const mot = el('g', { class: 'mat mat-motion' }, g);
+      L.ghosts = [.32, .18, .08].map(o => glyph(L.ch, L.x, { fill: 'none', stroke: T.ink, 'stroke-opacity': o, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, mot));
+      L.mainM = glyph(L.ch, L.x, { fill: T.ink }, mot);
+      const ty = L.bottom + 20;
+      L.tl = el('g', {}, mot);
+      el('line', { x1: L.left, y1: ty, x2: L.right, y2: ty, stroke: T.ink, 'stroke-opacity': .2, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.tl);
+      [0, .5, 1].forEach(u => {
+        const kx = L.left + u * L.w;
+        el('rect', { x: kx - 2.5, y: ty - 2.5, width: 5, height: 5, fill: u === .5 ? BLUE : T.ink, 'fill-opacity': u === .5 ? 1 : .55, transform: `rotate(45 ${kx} ${ty})` }, L.tl);
+      });
+      L.playhead = el('line', { y1: ty - 7, y2: ty + 7, stroke: BLUE, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.tl);
+
+      const code = el('g', { class: 'mat mat-code', 'clip-path': `url(#clip${i})` }, g);
+      el('rect', { x: bx, y: by, width: bw, height: bh, fill: T.codeBg }, code);
+      el('rect', { x: bx, y: by, width: bw, height: bh, fill: 'url(#codePat)' }, code);
+      glyph(L.ch, L.x, { fill: 'none', stroke: T.codeEdge, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }, code);
+
+      const vec = el('g', { class: 'mat mat-vector' }, g);
+      L.body = glyph(L.ch, L.x, { fill: T.vecFill, stroke: BLUE, 'stroke-width': 1.25, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, vec);
+      el('rect', { x: L.left, y: L.top, width: L.w, height: L.h, fill: 'none', stroke: BLUE, 'stroke-width': 1.25 }, vec);
+      const hs = 7;
+      [[0, 0], [.5, 0], [1, 0], [1, .5], [1, 1], [.5, 1], [0, 1], [0, .5]].forEach(([u, v]) =>
+        el('rect', { x: L.left + u * L.w - hs / 2, y: L.top + v * L.h - hs / 2, width: hs, height: hs,
+                     fill: T.vecFill, stroke: BLUE, 'stroke-width': 1.25 }, vec));
+      L.anchor = { x: L.left + L.w * .45, y: L.top + L.h * .55 };
+      L.handleRest = { x: L.left + L.w * .5 + Math.max(L.w * .4, 40), y: L.top + L.h * .64 };
+      L.hLine = el('line', { x1: L.anchor.x, y1: L.anchor.y, stroke: BLUE, 'stroke-width': 1.25 }, vec);
+      el('circle', { cx: L.anchor.x, cy: L.anchor.y, r: 3.5, fill: BLUE }, vec);
+      L.hDot = el('circle', { r: 4, fill: T.vecFill, stroke: BLUE, 'stroke-width': 1.25 }, vec);
+
+      g.addEventListener('pointerenter', () => hoverSwap(i));
+    });
+
+    cursor = el('g', { class: 'cursor' }, svg);
+    cursorShape = el('g', {}, cursor);
+    // Small, system-style pointer (about the size of a real cursor at typical hero sizes)
+    el('path', { d: 'M0 0 L0 15.5 L3.9 11.9 L6.5 17.6 L8.6 16.7 L6.1 11.1 L11.2 11.1 Z',
+                 fill: T.cursorFill, stroke: T.cursorEdge, 'stroke-width': 1.1, 'stroke-linejoin': 'round' }, cursorShape);
+    if (reduce) { cursor.style.opacity = 0; letters.forEach(L => paintPixels(L, 0)); }
+  }
+
+  // ---------- State helpers ----------
+  const apply = (i, pop = true) => {
+    const L = letters[i];
+    if (!L) return;
+    const m = override || assign[i];
+    if ((L.pending || L.g.dataset.m) === m) return;
+    clearTimeout(L.swapT);
+    if (!pop || reduce) { L.pending = null; L.g.dataset.m = m; return; }
+    // Fade out, switch material at the invisible point, then rise back in
+    L.pending = m;
+    L.g.classList.remove('dip', 'in', 'static'); void L.g.getBBox(); L.g.classList.add('dip');
+    L.swapT = setTimeout(() => { L.g.dataset.m = m; L.pending = null; }, 180);
+  };
+  const applyAll = (pop) => letters.forEach((_, i) => apply(i, pop));
+  const vectorIndex = () => override === 'vector' ? 0 : assign.indexOf('vector');
+  const swap = (i, j) => {
+    [assign[i], assign[j]] = [assign[j], assign[i]];
+    if (!override) { apply(i); apply(j); }
+  };
+  const otherThan = (i) => { let j; do { j = Math.floor(Math.random() * letters.length); } while (j === i); return j; };
+
+  let lastHover = 0;
+  function hoverSwap(i) {
+    if (override || performance.now() - lastHover < 250) return;
+    lastHover = performance.now();
+    swap(i, otherThan(i));
+  }
+
+  // ---------- Intro ----------
+  const blurb = document.getElementById('blurb');
+  blurb.innerHTML = blurb.textContent.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+
+  async function loadFont() {
+    await document.fonts.load(fontCss(), nameText());
+  }
+
+  (async () => {
+    await loadFont();
+    build();
+    letters.forEach(L => { L.g.classList.remove('static'); L.g.style.opacity = 0; });
+    letters.forEach((L, i) => setTimeout(() => { L.g.style.opacity = ''; L.g.classList.add('in'); }, reduce ? 0 : i * 90));
+    setTimeout(() => {
+      letters.forEach((_, i) => setTimeout(() => apply(i), reduce ? 0 : i * 140));
+      blurb.classList.add('go');
+      document.getElementById('modes').classList.add('go');
+      document.getElementById('hint').classList.add('go');
+    }, reduce ? 0 : 750);
+    if (!reduce) { setInterval(cycle, 2600); requestAnimationFrame(frame); }
+  })();
+
+  // ---------- Interaction ----------
+  let rr = 0;
+  function cycle() {
+    if (override || !letters.length) return;
+    const i = rr++ % letters.length;
+    swap(i, otherThan(i));
+  }
+
+  const heroModes = document.querySelectorAll('#modes .mode');
+  heroModes.forEach(btn => {
+    const set = (on) => {
+      override = on ? btn.dataset.mat : null;
+      heroModes.forEach(b => b.setAttribute('aria-pressed', String(b === btn && on)));
+      applyAll(true);
+    };
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+    btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+    btn.addEventListener('focus', () => set(true));
+    btn.addEventListener('blur', () => set(false));
+    btn.addEventListener('click', () => {
+      setFilter(btn.dataset.filter);
+      document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  // ---------- Top bar, docked filter, work grid ----------
+  const bar = document.getElementById('bar');
+  const dockBtns = document.querySelectorAll('#dock .mode');
+
+  // Work data (copy pulled from the live index.html)
+  const DISC = { design: ['Design', 'sw-vector'], motion: ['Motion', 'sw-motion'], code: ['Code', 'sw-code'], illustration: ['Illustration', 'sw-pixel'] };
+  const WORK = [
+    { t: 'Suplai — B2B Pharma Marketplace', href: 'project-suplai.html', img: 'Img/suplai/catalog-top.jpg', tags: ['design', 'code'], role: 'Product Design + Engineering', year: '2026',
+      d: 'A live, verified marketplace connecting Ethiopian pharmaceutical importers with licensed wholesalers. Listing, negotiation, payment and fulfilment in one shared record.' },
+    { t: 'Dial — Rolex Resale Tracker', href: 'project-dial.html', img: 'Img/Dial/Dial-Thumbnail.png', tags: ['design', 'code'], role: 'Product Design + Engineering', year: '2026',
+      d: 'A Figma design system and React app built from scratch — inventory management, P&L tracking, and market value for independent Rolex dealers.' },
+    { t: 'Zillow Compare', href: 'project-zillow-compare.html', img: 'Img/Project 5.png', tags: ['design', 'illustration'], role: 'UX Research + UI Design', year: '2023',
+      d: 'A conceptual UI/UX case study that extends the Zillow search tool with a new product for prospective real estate investors.' },
+    { t: 'Front-End Case Studies', href: 'project-detail.html', img: 'Img/Project 1.png', tags: ['design', 'code'], role: 'Figma Concepting + Front-End', year: '2024',
+      d: 'A selection of real-world builds, blending design and code to bring campaigns to life across screens and devices.' },
+    { t: 'Supreme Lookbook', href: 'project-supreme.html', img: 'Img/Project 4.png', tags: ['design', 'illustration'], role: 'Editorial Design', year: '2022',
+      d: "A lookbook celebrating Supreme's impact on the fashion industry and beyond." },
+    { t: 'Animated Ads', href: 'project-Animated-Ads.html', img: 'Img/Project 2.gif', tags: ['motion', 'illustration'], role: 'Motion Graphics', year: '2024',
+      d: 'Animated ad work crafted for a diverse range of brands and industries, designed to engage audiences across every digital platform.' },
+    { t: 'MTS — Roc Nation', href: 'project-megan.html', img: 'Img/Project 3.gif', tags: ['illustration', 'design'], role: 'Illustration + Type', year: '2022',
+      d: 'A collection of merchandise designed for Megan Thee Stallion.' },
+    { t: 'Uptown Boyband — Sony Canada', href: 'project-uptown.html', img: 'Img/Project 6.gif', tags: ['motion', 'illustration', 'design'], role: 'Motion + Type Design', year: '2021',
+      d: 'A design project with Sony Canada for an upcoming K-pop group based in Toronto.' },
+    { t: 'Snoh Aalegra Tour Merch', href: 'project-snoh.html', img: 'Img/Project 7.png', tags: ['illustration', 'design'], role: 'Illustration + Type', year: '2022',
+      d: 'A set of merch designs built to serve as evergreen promotional content for the artist.' },
+    { t: 'Shaping The Culture', href: 'project-shaping.html', img: 'Img/Project 8.gif', tags: ['design', 'illustration'], role: 'Brand Identity', year: '2022',
+      d: 'Logo and brand identity upgrade for a local podcast.' },
+  ];
+  const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const gridEl = document.getElementById('grid');
+  gridEl.innerHTML = WORK.map((w, i) => `
+      <a class="row" href="${w.href}" data-tags="${w.tags.join(' ')}">
+        <div class="info glass">
+          <div class="info-top">
+            <span class="chips">${w.tags.map(k => `<span class="chip"><span class="sw ${DISC[k][1]}"></span>${DISC[k][0]}</span>`).join('')}</span>
+          </div>
+          <h3>${esc(w.t)}</h3>
+          <p>${esc(w.d)}</p>
+          <div class="info-foot"><span class="role">${esc(w.role)} · ${w.year}</span><span class="go">View <span aria-hidden="true">→</span></span></div>
         </div>
-    </aside>
+        <div class="shot glass"><div class="shot-in"><img src="${encodeURI(w.img)}" alt="${esc(w.t)}" loading="lazy"></div></div>
+      </a>`).join('');
+  const rows = [...gridEl.children];
 
-    <!-- Columns 2 & 3: Main Content Area (Project Info + Image) -->
-    <main class="main-content">
-
-        <!-- Project Row - Suplai -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Suplai — B2B Pharma Marketplace</h2>
-                <p class="project-meta">Product Design + Engineering <br>2026</p>
-                <p class="project-description">
-                    A live, verified marketplace connecting Ethiopian pharmaceutical importers with licensed wholesalers. Listing, negotiation, payment and fulfilment in one shared record.
-                </p>
-                <a href="project-suplai.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-suplai.html">
-                    <img src="Img/suplai/catalog-top.jpg" alt="Suplai B2B Pharma Marketplace">
-                </a>
-            </div>
+  // Case-section content: headline, two short paragraphs, and a strip of images from each case study
+  const CASES = {
+    'project-suplai.html': { lead: 'a verified marketplace for Ethiopia\u2019s pharmaceutical supply chain', pills: ['Product Design', 'Engineering', '2026'],
+      p: ['Suplai connects licensed pharmaceutical importers in Ethiopia with verified wholesalers. It replaces a trail of calls, clerks and cash with one search that leaves a record.',
+          'Listing, negotiation, payment and fulfilment live in one shared record, designed and engineered end to end.'],
+      imgs: ['Img/suplai/thumb-search.jpg', 'Img/suplai/thumb-listings.jpg', 'Img/suplai/thumb-inquiry.jpg', 'Img/suplai/thumb-order-record.jpg', 'Img/suplai/thumb-payment.jpg', 'Img/suplai/thumb-verification.jpg'] },
+    'project-dial.html': { lead: 'a resale tracker for independent Rolex dealers', pills: ['Product Design', 'Design System', 'React', '2026'],
+      p: ['Independent watch dealers track inventory in spreadsheets. Dial brings P&L, comparable sales and market value for their Rolex holdings into one place.',
+          'A Figma design system and React app built from scratch, for dealers and collectors managing 5 to 20 watches at a time.'],
+      imgs: ['Img/Dial/dial-01-inventory.png', 'Img/Dial/dial-02-detail.png', 'Img/Dial/dial-03-portfolio.png', 'Img/Dial/dial-04-watch-card.png', 'Img/Dial/dial-05-portfolio.png', 'Img/Dial/dial-06-figma-to-react.png'] },
+    'project-zillow-compare.html': { lead: 'helping first-time investors decide, not just browse', pills: ['UX Research', 'UI Design', '2023'],
+      p: ['An AI-powered property comparison feature that helps first-time real estate investors make confident, data-driven decisions without leaving the platform they already trust.',
+          'Zillow is built for browsing, not deciding. This conceptual case study closes the gap between finding a property and knowing it\u2019s a sound investment.'],
+      imgs: ['Img/zillow/zillow-v2-01-thesis.jpg', 'Img/zillow/zillow-v2-02-tabs.jpg', 'Img/zillow/zillow-v2-03-cashflow.jpg', 'Img/zillow/zillow-v2-04-silos.jpg', 'Img/zillow/zillow-v2-05-research.jpg', 'Img/zillow/zillow-v2-06-gap.jpg'] },
+    'project-detail.html': { lead: 'real-world builds that bring campaigns to life', pills: ['Figma Concepting', 'Front-End', '2024'],
+      p: ['A dynamic landing page for the launch of VIVAZEN\u2019s performance line, built around clear product storytelling, modular layout and bold hierarchy.',
+          'A homepage and promo assets for the rollout of PELEON\u2019s beverage line, plus builds for Pax, Hyperwolf and Zenergy.'],
+      imgs: ['Img/frontend/fe-01-hyperwolf.jpg', 'Img/frontend/fe-02-peleon.jpg', 'Img/frontend/fe-03-zenergy.jpg', 'Img/frontend/fe-04-pax.jpg', 'Img/frontend/fe-05-vivazen.jpg', 'Img/frontend/fe-06-housingworks.jpg'] },
+    'project-supreme.html': { lead: 'a conceptual magazine on Supreme\u2019s cultural reach', pills: ['Editorial Design', 'Illustration', '2022'],
+      p: ['The latest edition of a conceptual magazine celebrating Supreme\u2019s impact on the fashion industry and beyond.',
+          'The issue explores the brand\u2019s legendary collaborations, from KAWS to Raekwon, and the pieces those partnerships produced.'],
+      imgs: ['Img/Supreme Header.gif', 'Img/supreme-lookbook-screen-1.png', 'Img/flat-cover.png', 'Img/spread-7.png', 'Img/Spread-Page-3.png', 'Img/Spread-Page-2.png'] },
+    'project-Animated-Ads.html': { lead: 'motion work built for every placement', pills: ['Motion Graphics', 'Illustration', '2024'],
+      p: ['Animated ad work crafted for a diverse range of brands and industries, designed to engage audiences across every digital platform.',
+          'Square, vertical, banner and billboard formats, each built to hold attention where it runs.'],
+      imgs: ['Img/1x1 embrace.gif', 'Img/ Brez.gif', 'Img/1800x450 Sourz.gif', 'Img/9X16 Ghost.gif', 'Img/1x1 Cutwater.gif', 'Img/4x1 Boxhot.gif'] },
+    'project-megan.html': { lead: 'merch for Megan Thee Stallion\u2019s Traumazine era', pills: ['Illustration', 'Type Design', 'Roc Nation', '2022'],
+      p: ['A collection of merchandise designed for Megan Thee Stallion, inspired by her album Traumazine.',
+          'A line of playful yet empowering products that fans could proudly wear and show off.'],
+      imgs: ['Img/MTS_LOGO-01.gif', 'Img/MTS_STICKERS-01.png', 'Img/MTS 1.jpg', 'Img/MTS 2.jpg', 'Img/MTS 4.jpg', 'Img/MTS_STEP_3-01.jpg'] },
+    'project-uptown.html': { lead: 'title screens for a Toronto K-pop group, with Sony Canada', pills: ['Motion Design', 'Type Design', 'Sony Canada', '2021'],
+      p: ['A design project with Sony Canada for an upcoming K-pop group based in Toronto.',
+          'After title screens for two of their records, I designed the visuals for \u201cRead My Mind\u201d, built to complement the song.'],
+      imgs: ['Img/UB1.png', 'Img/UB2.png', 'Img/UB3.png', 'Img/UB4.png', 'Img/UB5.png', 'Img/UB6.png'] },
+    'project-snoh.html': { lead: 'evergreen merch for Temporary Highs in the Violet Skies', pills: ['Illustration', 'Type Design', '2022'],
+      p: ['A conceptual project exploring the world of Snoh Aalegra around her third album, Temporary Highs in the Violet Skies.',
+          'A set of merch designs built to serve as evergreen promotional content for the artist.'],
+      imgs: ['Img/Snoh_PG_1-01.png', 'Img/Snoh Album Cover.png', 'Img/Snoh Merch Img 1.png', 'Img/Snoh Gif.gif', 'Img/Snoh Merch Img 2.png', 'Img/snoh full 1.png'] },
+    'project-shaping.html': { lead: 'a sharper identity for a culture podcast', pills: ['Brand Identity', 'Type Design', '2022'],
+      p: ['A logo redesign for Shaping the Culture, a podcast exploring how culture is formed and transformed.',
+          'An upgraded logo and brand identity that gives the show a more distinct, recognisable presence.'],
+      imgs: ['Img/STC main.gif', 'Img/STC PG2.png', 'Img/STC PG3.png', 'Img/STC PG4.png'] },
+  };
+  const casesEl = document.getElementById('cases');
+  casesEl.innerHTML = WORK.map(w => {
+    const c = CASES[w.href];
+    const name = w.t.split(' — ')[0];
+    const shots = c.imgs.map(src => `<a href="${w.href}" tabindex="-1"><img src="${encodeURI(src)}" alt="" loading="lazy"></a>`).join('');
+    return `
+      <article class="case" data-tags="${w.tags.join(' ')}" aria-label="${esc(name)}">
+        <div class="case-top">
+          <div class="pills">${c.pills.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+          <a class="see" href="${w.href}">See full case <span aria-hidden="true">↗</span></a>
         </div>
-
-        <!-- Project Row 1 - Dial App -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Dial — Rolex Resale Tracker </h2>
-                <p class="project-meta">Product Design + Engineering <br>2026+</p>
-                <p class="project-description">
-                    A Figma design system and React app built from scratch — inventory management, P&L tracking, and market value for independent Rolex dealers.
-                </p>
-                <a href="project-dial.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-dial.html">
-                    <img src="Img/Dial-Thumbnail.png" alt="Dial Rolex Resale Tracker">
-                </a>
-            </div>
+        <div class="case-copy">
+          <h3><strong>${esc(name)}:</strong> ${esc(c.lead)}</h3>
+          <p>${esc(c.p[0])}</p>
+          <p>${esc(c.p[1])}</p>
         </div>
+        <div class="strip"><div class="track" style="--dur:${c.imgs.length * 9}s">${shots}${shots.replace(/<a /g, '<a aria-hidden="true" ')}</div></div>
+      </article>`;
+  }).join('');
+  const caseEls = [...casesEl.children];
 
-         <!-- Project Row 5 - Zillow -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">UI/UX Casestudy - Zillow Compare</h2>
-                <p class="project-meta">UX Research | UI Design | Illustrative Design | Type Design<br>2023</p>
-                <p class="project-description">This is a case study of a conceptual UI/UX design aimed at optimizing the usage of the Zillow search tool by integrating a new product, for perspective real estate investors.</p>
-                <a href="project-zillow-compare.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-zillow-compare.html">
-                    <img src="Img/Project 5.png" alt="Zillow Compare">
-                </a>
-            </div>
-        </div>
+  // Temporary layout switch for comparing the two treatments
+  const layoutBtns = document.querySelectorAll('.layout-switch button');
+  layoutBtns.forEach(b => b.addEventListener('click', () => {
+    layoutBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    casesEl.hidden = b.dataset.layout !== 'cases';
+    gridEl.hidden = b.dataset.layout !== 'cards';
+  }));
 
-        <!-- Project Row 1 - Front-End Case Studies -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Front-End Case Studies</h2>
-                <p class="project-meta">Figma Concepting | Frontend Development<br>2024+</p>
-                <p class="project-description">
-                    A selection of real-world builds - blending design and code to bring campaigns to life across screens and devices.
-                </p>
-                <a href="project-detail.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-detail.html">
-                    <img src="Img/Project 1.png" alt="Front-End Case Studies">
-                </a>
-            </div>
-        </div>
+  function setFilter(f) {
+    rows.forEach(r => { r.hidden = f !== 'all' && !r.dataset.tags.split(' ').includes(f); });
+    caseEls.forEach(r => { r.hidden = f !== 'all' && !r.dataset.tags.split(' ').includes(f); });
+    rows.filter(r => !r.hidden).forEach((r, i) => r.classList.toggle('flip', i % 2 === 1));   // alternate sides
+    dockBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+    const n = rows.filter(r => !r.hidden).length;
+    document.getElementById('workCount').textContent = `${n} project${n === 1 ? '' : 's'}`;
+  }
+  dockBtns.forEach(b => b.addEventListener('click', () => {
+    setFilter(b.getAttribute('aria-pressed') === 'true' && b.dataset.filter !== 'all' ? 'all' : b.dataset.filter);
+  }));
+  setFilter('all');
 
-         <!-- Project Row 4 - Supreme -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Supreme Lookbook</h2>
-                <p class="project-meta">Editorial Design | Illustrative Design | Photo Design<br>2022</p>
-                <p class="project-description">A lookbook celebrating Supreme's impact on the fashion industry and beyond.</p>
-                <a href="project-supreme.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-supreme.html">
-                    <img src="Img/Project 4.png" alt="Supreme Lookbook">
-                </a>
-            </div>
-        </div>
+  // Card pops up once the intro has played (or right away if the visitor has already scrolled)
+  setTimeout(() => bar.classList.add('show'), reduce || scrollY > 0 ? 0 : 1800);
+  new IntersectionObserver(([e]) => bar.classList.toggle('docked', !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(document.getElementById('modes'));
 
-        <!-- Project Row 2 - Animated Ads -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Animated Ads</h2>
-                <p class="project-meta">Motion Graphics | Illustration<br>2024+</p>
-                <p class="project-description">
-                    A selection of animated ad work crafted for a diverse range of brands and industries. Designed to engage audiences across all digital platforms.
-                </p>
-                <a href="project-Animated-Ads.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-Animated-Ads.html">
-                    <img src="Img/Project 2.gif" alt="Animated Ads">
-                </a>
-            </div>
-        </div>
 
-        <!-- Project Row 3 - Megan Thee Stallion -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">MTS - ROCNATION</h2>
-                <p class="project-meta">Illustrative Design | Type Design<br>2022</p>
-                <p class="project-description">
-                    A collection of merchandise designed for the talented artist Megan Thee Stallion.
-                </p>
-                <a href="project-megan.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-megan.html">
-                    <img src="Img/Project 3.gif" alt="Megan Thee Stallion">
-                </a>
-            </div>
-        </div>
+  // ---------- Per-frame animation ----------
+  const hash = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+  const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const cur = { x: 0, y: 0, init: false };
+  let lastPix = 0;
 
-        <!-- Project Row 6 - Uptown Boyband -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Uptown Boyband - Sony Canada</h2>
-                <p class="project-meta">Motion Design | Illustrative Design | Type Design<br>2021</p>
-                <p class="project-description">Design project in collaboration with Sony Canada for an upcoming KPOP group based in Toronto</p>
-                <a href="project-uptown.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-uptown.html">
-                    <img src="Img/Project 6.gif" alt="Uptown Boyband">
-                </a>
-            </div>
-        </div>
+  function paintPixels(L, t) {
+    const step = Math.floor(t * 4);
+    for (const c of L.cells) {
+      const v = (c.x * .45 + c.y) / 34 - t * .55;
+      let k = Math.floor(v);
+      if (v - k > .7 && hash(c.x, c.y, step) > .5) k++;     // dithered band edges
+      if (hash(c.y, c.x, step) > .994) k += 1;               // rare flicker
+      const n = ((k % 8) + 8) % 8;                           // ping-pong through the ramp
+      c.r.setAttribute('fill', T.pixels[n > 4 ? 8 - n : n]);
+    }
+  }
 
-        <!-- Project Row 7 - Snoh Aalegra -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Snoh Aalegra Tour Merch</h2>
-                <p class="project-meta">Type Design | Illustrative Design<br>2022</p>
-                <p class="project-description">This project aims to create a set of merch designs that will serve as an evergreen mode of promotional content for the artist.</p>
-                <a href="project-snoh.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-snoh.html">
-                    <img src="Img/Project 7.png" alt="Snoh Aalegra">
-                </a>
-            </div>
-        </div>
+  function frame(ms) {
+    const t = ms / 1000;
+    if (pat) pat.setAttribute('patternTransform', `translate(0 ${-(t * 20) % CODE_H})`);
 
-        <!-- Project Row 8 - Shaping The Culture -->
-        <div class="project-row">
-            <div class="project-info">
-                <h2 class="project-title">Shaping The Culture</h2>
-                <p class="project-meta">Type Design | Illustrative Design<br>2022</p>
-                <p class="project-description">Logo & brand identity upgrade for local podcast.</p>
-                <a href="project-shaping.html" class="project-link">See Full Work</a>
-            </div>
-            <div class="project-image">
-                <a href="project-shaping.html">
-                    <img src="Img/Project 8.gif" alt="Shaping The Culture">
-                </a>
-            </div>
-        </div>
+    // Motion: hop with squash & stretch; ghosts replay the same curve a few frames late
+    letters.forEach((L, i) => {
+      if (L.g.dataset.m !== 'motion') return;
+      const all = override === 'motion';
+      const tt = all ? t - i * .12 : t;                         // wave across the name when all letters are in Motion
+      L.tl.style.display = all ? 'none' : '';
+      const PERIOD = 2.6;
+      const pose = (tt) => {
+        const p = ((tt % PERIOD) + PERIOD) % PERIOD / PERIOD;  // 0..1 loop
+        const y = -L.h * .045 * ease(p < .5 ? p * 2 : 2 - p * 2);   // eased rise and settle, with holds
+        return `translate(0 ${y})`;
+      };
+      L.mainM.setAttribute('transform', pose(tt));
+      L.ghosts.forEach((gh, k) => gh.setAttribute('transform', pose(tt - (k + 1) * .1)));
+      const px = L.left + ((((tt % PERIOD) + PERIOD) % PERIOD) / PERIOD) * L.w;
+      L.playhead.setAttribute('x1', px); L.playhead.setAttribute('x2', px);
+    });
 
-    </main>
+    if (ms - lastPix > 80) {
+      lastPix = ms;
+      letters.forEach(L => { if (L.g.dataset.m === 'pixel') paintPixels(L, t); });
+    }
+
+    // Vector: cursor grabs the bezier handle and drags it
+    const vi = vectorIndex();
+    const p = (t % 2.8) / 2.8;
+    letters.forEach((L, i) => {
+      let d = 0;
+      if (i === vi) d = p < .25 ? 0 : p < .55 ? ease((p - .25) / .3) : p < .7 ? 1 : p < .95 ? 1 - ease((p - .7) / .25) : 0;
+      const hx = L.handleRest.x + d * Math.max(L.w * .1, 12), hy = L.handleRest.y - d * L.h * .14;
+      L.hLine.setAttribute('x2', hx); L.hLine.setAttribute('y2', hy);
+      L.hDot.setAttribute('cx', hx); L.hDot.setAttribute('cy', hy);
+      L.body.setAttribute('transform',
+        `translate(${L.anchor.x} ${L.anchor.y}) skewX(${-d * 4}) scale(${1 + d * .025} ${1 - d * .01}) translate(${-L.anchor.x} ${-L.anchor.y})`);
+      if (i === vi) L.target = { x: hx, y: hy, pressed: p > .22 && p < .95 };
+    });
+    const L = letters[vi];
+    if (L && L.target) {
+      if (!cur.init) { cur.x = L.target.x + 80; cur.y = L.target.y + 60; cur.init = true; }
+      cur.x += (L.target.x - cur.x) * .14;
+      cur.y += (L.target.y - cur.y) * .14;
+      cursor.setAttribute('transform', `translate(${cur.x - 2} ${cur.y - 2})`);
+      cursorShape.setAttribute('transform', L.target.pressed ? 'scale(.9)' : 'scale(1)');
+    }
+
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
 </body>
 </html>

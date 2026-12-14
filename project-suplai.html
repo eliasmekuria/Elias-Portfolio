@@ -99,7 +99,7 @@ a{color:var(--ink)}
   -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 6px repeat-x;
   mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 6px repeat-x}
 .o-pill{background:#fff;border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:12px;white-space:nowrap}
-#found{position:absolute;left:50%;top:50%;width:min(720px,calc(100% - 32px));transform:translate(-50%,-50%);z-index:4;padding:10px;box-shadow:0 30px 60px -30px rgba(10,14,20,.5)}
+#found{position:absolute;left:50%;top:50%;width:min(400px,calc(100% - 32px));transform:translate(-50%,-50%);z-index:4;padding:10px;box-shadow:0 30px 60px -30px rgba(10,14,20,.5)}
 .search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:var(--r-obj);background:var(--well);font-size:15px}
 .res{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
 .res small{display:block;font-size:12px;color:var(--ink-2)}
@@ -183,6 +183,7 @@ a{color:var(--ink)}
 .browser img{display:block;width:100%;height:auto}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .gallery figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.gallery figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
 .gallery figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 #lb{border:0;padding:0;background:transparent;max-width:min(1600px,94vw);max-height:92vh}
 #lb::backdrop{background:rgba(14,15,16,.82)}
@@ -204,6 +205,7 @@ a{color:var(--ink)}
   .log-r{margin-top:28px}
   .dgrid,.agrid,.gallery{grid-template-columns:minmax(0,1fr)}
   .dgrid .tall{grid-row:auto}
+  .gallery figure:last-child:nth-child(odd){width:auto}
   .status{grid-template-columns:repeat(2,minmax(0,1fr))}
   section{padding-block:80px}
   #pile{height:540px}
@@ -262,7 +264,7 @@ a{color:var(--ink)}
       <div class="obj o-note" data-r="-7" style="left:30%;top:340px"><span class="mono">Order note</span>Omeprazole 20mg × 500 by Thursday</div>
 
       <div id="found" class="card" hidden>
-        <img class="shot" src="Img/suplai/catalog-top.jpg" alt="Suplai catalog: a search bar, today's market pulse (new listings, low stock, price drops) and the first listing with quantity, price, lot and expiry." width="1400" height="867">
+        <img class="shot" src="Img/suplai/thumb-search.jpg" alt="Search for Omeprazole 20mg: five verified importers with stock, each with boxes, minimum order, expiry and price per box, and a confirmation that an inquiry was sent to Importer B." width="1200" height="1300">
       </div>
     </div>
     <p class="small" style="margin-top:14px">Names, prices and figures on this page are samples.</p>
@@ -340,31 +342,31 @@ a{color:var(--ink)}
         <p class="small" style="max-width:34ch">Buyers can't vet sellers they've never met, and regulators need to trust everyone. Verification happens once, at the door. After that, every badge in the marketplace means the same thing.</p>
         <div class="bignum" style="margin-top:28px">2</div>
         <p class="small">documents per business: EFDA license and trade license. Admins can't approve their own business.</p>
-        <div class="well"><b>Documents under review</b><br><span class="small">EFDA license · uploaded<br>Trade license · uploaded<br>Admin review · in progress</span></div>
+        <button class="shot-btn" type="button" data-full="Img/suplai/thumb-verification.jpg"><img class="shot" src="Img/suplai/thumb-verification.jpg" alt="Documents under review: EFDA license and trade license uploaded, admin review in progress. Once approved, buyers see a Verified badge in English and Amharic." width="1200" height="1300" loading="lazy"></button>
       </div>
       <div class="card dcard">
         <span class="label">Negotiation</span>
         <h3>Inquiry, not checkout.</h3>
         <p class="small">Pharma deals here are negotiated. A cart with fixed prices fights how people trade.</p>
-        <button class="shot-btn" type="button" data-full="Img/suplai/conversation.jpg"><img class="shot" src="Img/suplai/conversation.jpg" alt="Inquiry thread: a wholesaler offers ETB 38 per box for 150 boxes and the importer asks to confirm the agreement." width="1000" height="413" loading="lazy"></button>
+        <button class="shot-btn" type="button" data-full="Img/suplai/thumb-inquiry.jpg"><img class="shot" src="Img/suplai/thumb-inquiry.jpg" alt="Inquiry thread for Omeprazole 20mg: the wholesaler asks for 150 boxes, the importer quotes ETB 40, and the wholesaler offers ETB 38 with options to counter or confirm." width="1200" height="1300" loading="lazy"></button>
       </div>
       <div class="card dcard">
         <span class="label">Payments</span>
         <h3>Ship what works today.</h3>
         <p class="small">Integrated payments weren't cleared yet. Receipt upload shipped in V1, with the processor ready behind it.</p>
-        <button class="shot-btn" type="button" data-full="Img/suplai/payment.jpg"><img class="shot" src="Img/suplai/payment.jpg" alt="Payment step: transfer ETB 1,200 to the importer, then upload a screenshot or PDF of the confirmation." width="1000" height="545" loading="lazy"></button>
+        <button class="shot-btn" type="button" data-full="Img/suplai/thumb-payment.jpg"><img class="shot" src="Img/suplai/thumb-payment.jpg" alt="Payment step: transfer ETB 5,700 to Importer B by bank, then upload the bank receipt, which is sent to the importer." width="1200" height="1300" loading="lazy"></button>
       </div>
       <div class="card dcard">
         <span class="label">Compliance</span>
         <h3>The tax record writes itself.</h3>
         <p class="small">Compliance usually means extra work, and extra work gets skipped. Every transaction is structured, so the ledger fills in as deals close.</p>
-        <button class="shot-btn" type="button" data-full="Img/suplai/fee-confirmed.jpg"><img class="shot" src="Img/suplai/fee-confirmed.jpg" alt="Confirmed order record: quantity, price, order value and the 2% platform fee, dated when both sides agreed." width="1000" height="326" loading="lazy"></button>
+        <button class="shot-btn" type="button" data-full="Img/suplai/thumb-order-record.jpg"><img class="shot" src="Img/suplai/thumb-order-record.jpg" alt="Order record OR-1191: 150 boxes of Omeprazole 20mg at ETB 38, order value ETB 5,700, agreed with a timestamp, and a 2% platform fee of ETB 114." width="1200" height="1300" loading="lazy"></button>
       </div>
       <div class="card dcard">
         <span class="label">The fee</span>
         <h3>2%, with a receipt.</h3>
         <p class="small">A new fee reads as a new tax on thin margins. Suplai's fee replaces what clerks already charge, and it's on record.</p>
-        <button class="shot-btn" type="button" data-full="Img/suplai/fee-summary.jpg"><img class="shot" src="Img/suplai/fee-summary.jpg" alt="Importer orders summary: total order value, the 2% fee billed monthly, and fulfilled orders." width="1400" height="290" loading="lazy"></button>
+        <button class="shot-btn" type="button" data-full="Img/suplai/screen-fee-summary.jpg"><img class="shot" src="Img/suplai/screen-fee-summary.jpg" alt="Importer orders summary: total order value, orders awaiting payment, fulfilled orders, and platform fees at 2% of order value, billed monthly." width="1140" height="190" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -428,10 +430,11 @@ a{color:var(--ink)}
       <p class="sh-r small">Importers manage stock and fulfil orders. Wholesalers search, negotiate and pay. Both read from the same transactions. Select a screen to enlarge it.</p>
     </header>
     <div class="gallery">
-      <figure><button class="shot-btn" type="button" data-full="Img/suplai/login.jpg"><img class="shot" src="Img/suplai/login.jpg" alt="Sign-in page with a market pulse panel showing new listings, low stock and price drops before login." width="1600" height="914" loading="lazy"></button><figcaption><span>Sign in</span><span class="small">The market, before you log in</span></figcaption></figure>
-      <figure><button class="shot-btn" type="button" data-full="Img/suplai/listings.jpg"><img class="shot" src="Img/suplai/listings.jpg" alt="Importer listings table with product, lot and expiry, quantity, minimum order, price and status." width="1600" height="915" loading="lazy"></button><figcaption><span>Importer · My listings</span><span class="small">Lot, expiry and stock in one table</span></figcaption></figure>
-      <figure><button class="shot-btn" type="button" data-full="Img/suplai/orders-wholesaler.jpg"><img class="shot" src="Img/suplai/orders-wholesaler.jpg" alt="Wholesaler orders page with totals and a list of orders awaiting payment." width="1600" height="918" loading="lazy"></button><figcaption><span>Wholesaler · My orders</span><span class="small">What's owed and to whom</span></figcaption></figure>
-      <figure><button class="shot-btn" type="button" data-full="Img/suplai/orders-importer.jpg"><img class="shot" src="Img/suplai/orders-importer.jpg" alt="Importer orders page with total order value, platform fees and orders pending delivery." width="1600" height="914" loading="lazy"></button><figcaption><span>Importer · Orders</span><span class="small">Fees on record, per order</span></figcaption></figure>
+      <figure><button class="shot-btn" type="button" data-full="Img/suplai/screen-catalog.jpg"><img class="shot" src="Img/suplai/screen-catalog.jpg" alt="Wholesaler catalog: search, a market pulse panel with new listings, low stock and price drops, the listings table, and a detail panel for Paracetamol 500mg." width="1440" height="1420" loading="lazy"></button><figcaption><span>Wholesaler · Catalog</span><span class="small">The market at a glance</span></figcaption></figure>
+      <figure><button class="shot-btn" type="button" data-full="Img/suplai/screen-inquiry-thread.jpg"><img class="shot" src="Img/suplai/screen-inquiry-thread.jpg" alt="Wholesaler inquiry thread for Atorvastatin 40mg: the conversation, the order record with quantity, price and order value, and a panel to pay the importer and upload proof." width="1440" height="1180" loading="lazy"></button><figcaption><span>Wholesaler · Inquiry thread</span><span class="small">Agree, record, pay in one place</span></figcaption></figure>
+      <figure><button class="shot-btn" type="button" data-full="Img/suplai/screen-wholesaler-orders.jpg"><img class="shot" src="Img/suplai/screen-wholesaler-orders.jpg" alt="Wholesaler orders page with totals, a list of orders awaiting payment, and what is owed to each importer." width="1440" height="1180" loading="lazy"></button><figcaption><span>Wholesaler · My orders</span><span class="small">What's owed and to whom</span></figcaption></figure>
+      <figure><button class="shot-btn" type="button" data-full="Img/suplai/screen-importer-listings.jpg"><img class="shot" src="Img/suplai/screen-importer-listings.jpg" alt="Importer listings page with published, needs attention, out of stock and archived counts, and an inventory table with lot, expiry, stock, price and status." width="1440" height="1560" loading="lazy"></button><figcaption><span>Importer · My listings</span><span class="small">Lot, expiry and stock in one table</span></figcaption></figure>
+      <figure><button class="shot-btn" type="button" data-full="Img/suplai/screen-importer-orders.jpg"><img class="shot" src="Img/suplai/screen-importer-orders.jpg" alt="Importer orders page with total order value, orders awaiting payment, fulfilled orders and platform fees, plus an order record showing the 2% fee." width="1440" height="1240" loading="lazy"></button><figcaption><span>Importer · Orders</span><span class="small">Fees on record, per order</span></figcaption></figure>
     </div>
   </section>
 
@@ -442,7 +445,7 @@ a{color:var(--ink)}
       <p class="sh-r small">After launch I reviewed the product the way I'd review someone else's. Three findings, three fixes.</p>
     </header>
     <div class="agrid">
-      <div class="card acard"><span class="mono" style="color:var(--ink-2)">01</span><h3>Styling systems</h3><p class="small">Moving fast left design tokens, hardcoded hex and default Tailwind side by side. You can see it above: the payment box is blue and the confirmation is green. Consolidating to one token set.</p><div class="bignum">1</div><p class="was">was <s>3</s></p></div>
+      <div class="card acard"><span class="mono" style="color:var(--ink-2)">01</span><h3>Styling systems</h3><p class="small">Moving fast left design tokens, hardcoded hex and default Tailwind side by side. In the first release the payment box was blue and the confirmation green. Consolidating to one token set.</p><div class="bignum">1</div><p class="was">was <s>3</s></p></div>
       <div class="card acard"><span class="mono" style="color:var(--ink-2)">02</span><h3>Status pill builds</h3><p class="small">The same idea was built four different ways. One shared component now owns every status.</p><div class="bignum">1</div><p class="was">was <s>4</s></p></div>
       <div class="card dark acard"><span class="mono">03</span><h3>In-app notifications</h3><p class="small">Updates only went out by email. A notification center is next, so deals don't stall in an inbox.</p><div class="bignum" style="color:var(--lime)">Next</div><p class="was" style="color:var(--ink-inv-2)">was email only</p></div>
     </div>
