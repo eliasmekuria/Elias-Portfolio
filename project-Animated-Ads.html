@@ -1,75 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Front-End Case Studies - Elias</title>
-    <link rel="stylesheet" href="project-Animated-Ads.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion work by Elias Mekuria</title>
+<meta name="description" content="Display ads, CTV spots and title animation by Elias Mekuria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="Img/favicon.png">
+<style>
+  /* Colors, type and glass recipe match index.html */
+  :root {
+    --bg: #18191B;
+    --ink: #ECEBE4;
+    --muted: #9A9992;
+    --line: rgba(236, 235, 228, .14);
+    --edge: clamp(16px, 3vw, 40px);   /* page margin */
+    --g: 12px;                        /* the one gap used between all creatives */
+    --r: 6px;
+    --section: clamp(88px, 10vw, 144px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 40px; }
+  body { color: var(--ink); font: 400 14px/1.5 Inter, system-ui, sans-serif; padding: 0 var(--edge) 140px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* ---------- Intro and section heads: same four-column rhythm as the homepage cases ---------- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 36px 0 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 13px; padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .05); }
+  .back { font-size: 13px; font-weight: 500; text-decoration: none; color: var(--bg); background: var(--ink); padding: 9px 14px; border-radius: 999px; transition: background .2s; }
+  .back:hover { background: #fff; }
+
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 2.4fr) minmax(0, 2.4fr); gap: 32px; align-items: end; }
+  .intro { margin: 56px 0 88px; align-items: start; }
+  .intro p { padding-top: .8em; }
+  h1, h2 { font-family: Inter, sans-serif; font-weight: 300; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.06; letter-spacing: -.03em; max-width: 17ch; }
+  h2 { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.015em; }
+  h1 strong, h2 strong { font-weight: 600; }
+  h2 strong { display: block; }
+  .head p { color: color-mix(in srgb, var(--ink) 82%, transparent); }
+  .head .wide { grid-column: 2 / 4; max-width: 56ch; }
+  section + section { margin-top: var(--section); }
+  section > .head { margin-bottom: 32px; }
+
+  /* ---------- Media tile ---------- */
+  .tile { position: relative; display: block; overflow: hidden; border-radius: var(--r); background: rgba(255, 255, 255, .04); aspect-ratio: var(--ar); }
+  .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- Display ads ----------
+     Ghost's column width is solved so its 9:16 frame is exactly as tall as the stack beside it:
+     stack = 4:1 + three 1:1 + 8:1 + gaps. Nothing is cropped and every edge lines up at any width. */
+  .ads {
+    display: grid; gap: var(--g);
+    grid-template-columns: calc(28.4916% + .2514 * var(--g)) repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "sourz sourz sourz sourz"
+      "ghost brez  brez  brez"
+      "ghost embarc journeyman cutwater"
+      "ghost hella hella hella"
+      "boxhot boxhot boxhot boxhot";
+  }
+  .ads .tile { grid-area: var(--a); }
+  .ads .ghost { aspect-ratio: auto; }
+
+  /* ---------- CTV ----------
+     Two per row. With an odd number of spots, the first one takes the full row. */
+  .ctv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px var(--g); }
+  .ctv figure { min-width: 0; }
+  .ctv figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .18); }
+  .progress i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; font-size: 13px; line-height: 1.4; }
+  figcaption b { font-weight: 500; display: block; }
+  figcaption span { color: var(--muted); display: block; }
+  .controls { display: flex; gap: 6px; flex: none; }
+  .controls button { font-size: 13px; line-height: 1; padding: 10px 13px; border-radius: 999px; cursor: pointer; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .05); transition: background .2s; }
+  .controls button:hover { background: rgba(255, 255, 255, .14); }
+  .controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Titles ----------
+     Each tile grows in proportion to its own ratio, so a row shares one height without cropping. */
+  .titles { display: flex; flex-wrap: wrap; gap: 36px var(--g); }
+  .titles a { flex: var(--n) 1 0; min-width: 0; text-decoration: none; }
+  .titles a:first-child { flex: 0 0 100%; }
+  .titles figure { display: block; }
+  .titles b { text-decoration: underline transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .titles a:hover b { text-decoration-color: currentColor; }
+
+  /* ---------- Floating bar, same card as the homepage ---------- */
+  .bar {
+    position: fixed; z-index: 10; left: 50%; bottom: 20px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 2px; padding: 6px; max-width: calc(100% - 24px);
+    font: 500 13px/1 Inter, sans-serif; white-space: nowrap;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018) 45%, rgba(255, 255, 255, .03)), rgba(30, 32, 35, .88);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 16px 40px rgba(0, 0, 0, .35);
+  }
+  .bar a, .bar button { text-decoration: none; color: var(--muted); padding: 10px 14px; border-radius: 10px; background: none; border: 0; cursor: pointer; transition: color .2s, background .2s; }
+  .bar a:hover, .bar button:hover { color: var(--ink); background: rgba(255, 255, 255, .07); }
+  .bar a[aria-current="true"] { color: var(--ink); background: rgba(255, 255, 255, .1); }
+  .bar button { margin-left: 13px; position: relative; min-width: 112px; color: var(--ink); }
+  .bar button::before { content: ''; position: absolute; left: -7px; top: 7px; bottom: 7px; width: 1px; background: var(--line); }
+
+  @media (max-width: 1000px) {
+    .intro p { padding-top: 0; }
+    .head { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+    .head h1, .head h2, .head .wide { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    :root { --g: 8px; }
+    .top { padding-top: 24px; }
+    .back { order: -1; }
+    .top .pills { flex-basis: 100%; }
+    .intro { margin: 40px 0 56px; }
+    .intro p { padding-top: 0; }
+    .head { grid-template-columns: 1fr; row-gap: 14px; }
+    .head p { grid-column: 1; }
+    section > .head { margin-bottom: 24px; }
+    /* Same idea on phones: Ghost is exactly as tall as the two squares beside it */
+    .ads {
+      grid-template-columns: calc(52.9412% - .2647 * var(--g)) minmax(0, 1fr);
+      grid-template-areas:
+        "sourz sourz"
+        "ghost embarc"
+        "ghost cutwater"
+        "brez brez"
+        "journeyman journeyman"
+        "hella hella"
+        "boxhot boxhot";
+    }
+    .ctv { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .titles { gap: 28px var(--g); }
+    .titles a { flex: 0 0 100%; }
+    .bar { bottom: 12px; }
+    .bar a, .bar button { padding: 11px 11px; }
+    .bar button { min-width: 0; }
+    .bar button em { display: none; }
+  }
+  .bar button em { font-style: normal; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-    <!-- Column 1: Left Sidebar - Fixed -->
-    <aside class="sidebar">
-        <div class="sidebar-content">
-            <h1 class="sidebar-intro">
-                Hi, I'm Elias Mekuria —<br>
-                a product designer and builder based in New York City.
-            </h1>
-            <p class="sidebar-bio">
-                I work across the full stack of design: research, UI, and front-end development, with a growing focus on AI-assisted workflows that shrink the gap between idea and shipped product.            </p>
-            <nav class="sidebar-links">
-                <a href="https://www.linkedin.com/in/elias-mekuria/" class="sidebar-link">LinkedIn</a>
-                <a href="mailto:elijahmekuria@gmail.com" class="sidebar-link">Email</a>
-            </nav>
-            
-            <!-- Back link -->
-            <a href="work.html" class="back-link">← Back to Work</a>
-        </div>
-    </aside>
 
-    <!-- Column 2: Freeform Canvas - Large scrollable area -->
-    <main class="canvas-area">
-        
-        <!-- Row 1: Embrace (small) + Sourz (large horizontal banner) -->
-        <div class="asset asset-1">
-            <img src="Img/1x1 embrace.gif" alt="Embrace">
-        </div>
-        
-        <div class="asset asset-3">
-            <img src="Img/ Brez.gif" alt="Sourz Banner">
-        </div>
+<header>
+  <div class="top">
+    <div class="pills"><span class="pill">Motion Graphics</span><span class="pill">Illustration</span><span class="pill">Type Design</span></div>
+    <a class="back" href="index.html#work">Back to work</a>
+  </div>
+  <div class="head intro">
+    <h1><strong>Motion:</strong> ads, TV spots and titles, designed for where they play</h1>
+    <p>A banner gets a glance. A TV spot gets fifteen seconds from across the room. A title sets the mood before anything else happens.</p>
+    <p>The pacing, type size and level of detail change with the setting. The eye behind them stays the same.</p>
+  </div>
+</header>
 
-        <!-- Row 2: Full width Sourz banner -->
-        <div class="asset asset-4">
-            <img src="Img/1800x450 Sourz.gif" alt="Sourz Full Width">
-        </div>
+<main>
+  <section id="display" aria-labelledby="h-display">
+    <div class="head">
+      <h2 id="h-display"><strong>Display ads:</strong> made to read in a glance</h2>
+      <p class="wide">Banners, squares and verticals for cannabis and beverage brands. Motion introduces the product, then holds long enough to read the offer.</p>
+    </div>
+    <div class="ads">
+      <div class="tile" style="--a:sourz;--ar:4/1"><video src="Img/motion/sourz.mp4" poster="Img/motion/sourz.jpg" aria-label="Animated banner for Sourz by Spinach, cycling through gummy flavors" muted loop playsinline preload="none"></video></div>
+      <div class="tile ghost" style="--a:ghost"><video src="Img/motion/ghost.mp4" poster="Img/motion/ghost.jpg" aria-label="Animated vertical ad for Ghost liquid live resin" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:brez;--ar:4/1"><video src="Img/motion/brez.mp4" poster="Img/motion/brez.jpg" aria-label="Animated banner for Brez social tonic" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:embarc;--ar:1"><video src="Img/motion/embarc.mp4" poster="Img/motion/embarc.jpg" aria-label="Animated square ad for Jet Set at Embarc" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:journeyman;--ar:1"><video src="Img/motion/journeyman.mp4" poster="Img/motion/journeyman.jpg" aria-label="Animated square ad for Journeyman lemonade" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:cutwater;--ar:1"><video src="Img/motion/cutwater.mp4" poster="Img/motion/cutwater.jpg" aria-label="Animated square ad for Cutwater canned cocktails" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:hella;--ar:8/1"><video src="Img/motion/hellavated.mp4" poster="Img/motion/hellavated.jpg" aria-label="Animated leaderboard for Hellavated" muted loop playsinline preload="none"></video></div>
+      <div class="tile" style="--a:boxhot;--ar:4/1"><video src="Img/motion/boxhot.mp4" poster="Img/motion/boxhot.jpg" aria-label="Animated banner for Boxhot" muted loop playsinline preload="none"></video></div>
+    </div>
+  </section>
 
-        <!-- Row 3 & 4: Ghost (tall, spans 2 rows) + Journeyman + Cutwater -->
-        <div class="asset asset-5">
-            <img src="Img/9X16 Ghost.gif" alt="Ghost">
-        </div>
-        
-        <div class="asset asset-6">
-            <img src="Img/1x1 Journeyman .gif" alt="Journeyman">
-        </div>
+  <section id="ctv" aria-labelledby="h-ctv">
+    <div class="head">
+      <h2 id="h-ctv"><strong>CTV:</strong> fifteen seconds, read from the couch</h2>
+      <p class="wide">No live footage in any of these. Every frame is designed and animated, with large type and one idea per scene. The two Weedyy spots take one brand in two directions.</p>
+    </div>
+    <div class="ctv">
+      <figure>
+        <div class="tile" style="--ar:16/9"><video src="Img/motion/ctv-lunchbox.mp4" poster="Img/motion/ctv-lunchbox.jpg" aria-label="Lunchbox CTV spot" muted loop playsinline preload="none"></video><div class="progress" aria-hidden="true"><i></i></div></div>
+        <figcaption><div><b>Lunchbox</b><span>Product lineup</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="--ar:16/9"><video src="Img/motion/ctv-weedyy-just.mp4" poster="Img/motion/ctv-weedyy-just.jpg" aria-label="Weedyy CTV spot, Just Weedyy It" muted loop playsinline preload="none"></video><div class="progress" aria-hidden="true"><i></i></div></div>
+        <figcaption><div><b>Weedyy</b><span>Just Weedyy It</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="tile" style="--ar:16/9"><video src="Img/motion/ctv-weedyy-neon.mp4" poster="Img/motion/ctv-weedyy-neon.jpg" aria-label="Weedyy CTV spot, Neon Sign" muted loop playsinline preload="none"></video><div class="progress" aria-hidden="true"><i></i></div></div>
+        <figcaption><div><b>Weedyy</b><span>Neon Sign</span></div></figcaption>
+      </figure>
+    </div>
+  </section>
 
-        <div class="asset asset-7">
-            <img src="Img/1x1 Cutwater.gif" alt="Cutwater">
-        </div>
-        
-        <!-- Row 4: Boxhot (wide) + Cutwater logo -->
-        <div class="asset asset-8">
-            <img src="Img/4x1 Boxhot.gif" alt="Boxhot">
-        </div>
-        
-        <div class="asset asset-9">
-            <img src="Img/8x1 Hellavated.gif" alt="Cutwater Logo">
-        </div>
+  <section id="titles" aria-labelledby="h-titles">
+    <div class="head">
+      <h2 id="h-titles"><strong>Titles and identity:</strong> type that sets the mood</h2>
+      <p class="wide">Logo, title and header animation for music, fashion and culture projects. Each one opens its full case study.</p>
+    </div>
+    <div class="titles">
+      <a href="project-megan.html"><figure>
+        <div class="tile" style="--ar:2/1"><video src="Img/motion/megan-thee-stallion.mp4" poster="Img/motion/megan-thee-stallion.jpg" aria-label="Megan Thee Stallion logotype twisting and settling" muted loop playsinline preload="none"></video></div>
+        <figcaption><div><b>Megan Thee Stallion</b><span>Logotype, Roc Nation</span></div></figcaption>
+      </figure></a>
+      <a href="project-uptown.html" style="--n:1.77778"><figure>
+        <div class="tile" style="--ar:16/9"><video src="Img/motion/uptown-boyband.mp4" poster="Img/motion/uptown-boyband.jpg" aria-label="Uptown Boyband title screen" muted loop playsinline preload="none"></video></div>
+        <figcaption><div><b>Uptown Boyband</b><span>Title screen, Sony Canada</span></div></figcaption>
+      </figure></a>
+      <a href="project-supreme.html" style="--n:2"><figure>
+        <div class="tile" style="--ar:2/1"><video src="Img/motion/supreme.mp4" poster="Img/motion/supreme.jpg" aria-label="Line-drawn skateboarder moving around the Supreme wordmark" muted loop playsinline preload="none"></video></div>
+        <figcaption><div><b>Supreme Lookbook</b><span>Illustrated header, concept magazine</span></div></figcaption>
+      </figure></a>
+      <a href="project-shaping.html" style="--n:1.4"><figure>
+        <div class="tile" style="--ar:7/5"><video src="Img/motion/shaping-the-culture.mp4" poster="Img/motion/shaping-the-culture.jpg" aria-label="Shaping the Culture logo turning in space" muted loop playsinline preload="none"></video></div>
+        <figcaption><div><b>Shaping the Culture</b><span>Podcast logo</span></div></figcaption>
+      </figure></a>
+    </div>
+  </section>
+</main>
 
-        <!-- Add more assets as needed -->
+<nav class="bar" aria-label="Page">
+  <a href="#display">Display</a>
+  <a href="#ctv">CTV</a>
+  <a href="#titles">Titles</a>
+  <button type="button" id="motion">Pause<em> motion</em></button>
+</nav>
 
-    </main>
+<script>
+(function () {
+  const videos = [...document.querySelectorAll('video')];
+  const spots = [...document.querySelectorAll('.ctv figure')];
+  const motionBtn = document.getElementById('motion');
+  let on = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Videos load and play only while on screen
+  const visible = new Set();
+  const sync = (v) => {
+    if (on && visible.has(v)) v.play().catch(() => {});
+    else v.pause();
+  };
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    if (!e.isIntersecting && !e.target.muted) setSound(e.target, false);
+    sync(e.target);
+  }), { threshold: .15 });
+  videos.forEach((v) => seen.observe(v));
+
+  const label = () => { motionBtn.innerHTML = (on ? 'Pause' : 'Play') + '<em> motion</em>'; };
+  motionBtn.addEventListener('click', () => { on = !on; label(); videos.forEach(sync); });
+  label();
+
+  // CTV controls: one spot with sound at a time, restarted from the top
+  const soundBtns = new Map();
+  function setSound(v, yes) {
+    v.muted = !yes;
+    const b = soundBtns.get(v);
+    b.textContent = yes ? 'Mute' : 'Play with sound';
+    b.setAttribute('aria-pressed', String(yes));
+  }
+  spots.forEach((fig) => {
+    const v = fig.querySelector('video');
+    const fill = fig.querySelector('.progress i');
+    const name = v.getAttribute('aria-label');
+    const box = document.createElement('div');
+    box.className = 'controls';
+    box.innerHTML = '<button type="button">Play with sound</button><button type="button">Full screen</button>';
+    const [sound, full] = box.children;
+    sound.setAttribute('aria-pressed', 'false');
+    sound.setAttribute('aria-describedby', fig.querySelector('b').id = 'spot-' + spots.indexOf(fig));
+    full.setAttribute('aria-label', 'Full screen: ' + name);
+    soundBtns.set(v, sound);
+    sound.addEventListener('click', () => {
+      const yes = v.muted;
+      soundBtns.forEach((_, other) => { if (other !== v) setSound(other, false); });
+      setSound(v, yes);
+      if (yes) { v.currentTime = 0; if (!on) { on = true; label(); videos.forEach(sync); } v.play().catch(() => {}); }
+    });
+    full.addEventListener('click', () => (v.requestFullscreen || v.webkitEnterFullscreen).call(v));
+    fig.querySelector('figcaption').append(box);
+    const tick = () => { if (v.duration) fill.style.transform = 'scaleX(' + v.currentTime / v.duration + ')'; if (!v.paused) requestAnimationFrame(tick); };
+    v.addEventListener('play', tick);
+    v.addEventListener('seeked', tick);
+  });
+
+  // Highlight the current section in the bar
+  const links = [...document.querySelectorAll('.bar a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const y = innerHeight * .45;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < y) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', String(i === cur)));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+})();
+</script>
 </body>
 </html>
